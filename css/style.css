@@ -1,0 +1,990 @@
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: 'Yu Gothic UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9fafb;
+  color: #1e293b;
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a {
+  color: #1e40af;
+  text-decoration: none;
+}
+a:hover, a:focus {
+  text-decoration: underline;
+  outline: none;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+/* Container for centralizing content */
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+/* Header and Navigation */
+header {
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  color: #1e293b;
+}
+.site-logo {
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  color: #111827;
+  text-transform: uppercase;
+  user-select: none;
+}
+nav.nav {
+  margin-left: auto;
+}
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+.nav-list li a {
+  font-weight: 600;
+  font-size: 16px;
+  color: #111827;
+  padding: 8px 0;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+  display: inline-block;
+}
+.nav-list li a:hover,
+.nav-list li a:focus {
+  color: #1e40af;
+  border-bottom-color: #1e40af;
+  outline-offset: 2px;
+}
+.nav-list li a.active {
+  color: #1e40af;
+  border-bottom-color: #1e40af;
+  font-weight: 700;
+}
+/* Main content and sections */
+main {
+  padding: 24px 0 48px;
+}
+.section-block {
+  margin-bottom: 48px;
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 24px;
+}
+.section-title {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+  text-align: center;
+  color: #111827;
+  letter-spacing: 0.02em;
+}
+.section-subtitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e40af;
+  margin-bottom: 12px;
+  text-align: center;
+}
+/* Text alignment for headings and short texts */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  line-height: 1.2;
+}
+h1, h2 {
+  text-align: center;
+}
+p, ul, ol, dl {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+  color: #1e293b;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+/* Cards common style */
+.card, .product-card, .info-card, .access-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.05);
+  color: #1e293b;
+  max-width: 760px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+/* Product grid and cards */
+.product-grid, .card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  justify-items: center;
+  align-items: start;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.product-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.05);
+  color: #1e293b;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.product-card img {
+  max-height: 260px;
+  margin-bottom: 12px;
+  object-fit: contain;
+}
+.product-card .label-new {
+  background-color: #dc2626;
+  color: white;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  align-self: flex-start;
+  margin-bottom: 8px;
+}
+.product-card .product-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+  color: #111827;
+}
+.product-card .product-desc {
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #334155;
+}
+.product-card .product-price {
+  font-weight: 900;
+  font-size: 1.2rem;
+  color: #111827;
+}
+/* New Arrivals and Popular Gear text improvements */
+.product-desc, .product-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+}
+/* Info cards inside sidebars or info sections */
+.info-card {
+  max-width: 360px;
+  margin: 0 auto 24px;
+  padding: 16px;
+  text-align: center;
+}
+.info-card .icon {
+  font-size: 2.5rem;
+  color: #1e40af;
+  margin-bottom: 12px;
+}
+.info-card p {
+  font-size: 1rem;
+  color: #1e293b;
+  margin-bottom: 12px;
+}
+/* Buttons common styles */
+.btn {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px 24px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  user-select: none;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  line-height: 1;
+  min-width: 160px;
+}
+.btn-primary {
+  background-color: #1e40af;
+  color: #f8fafc;
+  box-shadow: 0 2px 6px rgb(30 64 175 / 0.4);
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #1e3a8a;
+  box-shadow: 0 4px 12px rgb(30 58 138 / 0.6);
+  outline-offset: 2px;
+  color: #ffffff;
+}
+.btn-primary:active {
+  background-color: #1e3a8a;
+  box-shadow: none;
+  color: #ffffff;
+}
+.btn:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+/* Form styles for contact page */
+form {
+  max-width: 760px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.05);
+  color: #1e293b;
+}
+form label {
+  display: block;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: #111827;
+}
+form label .required {
+  color: #dc2626;
+  margin-left: 4px;
+  font-weight: 700;
+}
+form input[type="text"],
+form input[type="email"],
+form textarea,
+form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 1rem;
+  color: #1e293b;
+  margin-bottom: 20px;
+  transition: border-color 0.3s ease;
+}
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form textarea:focus,
+form select:focus {
+  border-color: #1e40af;
+  outline: none;
+  box-shadow: 0 0 6px rgb(30 64 175 / 0.4);
+}
+form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+form .btn-submit {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  display: block;
+}
+/* News and info lists */
+.news-list, .faq-list {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  padding: 0;
+  list-style: none;
+  color: #1e293b;
+  font-size: 1rem;
+}
+.news-list li, .faq-list li {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 0;
+}
+.news-list li:last-child, .faq-list li:last-child {
+  border-bottom: none;
+}
+.news-list time {
+  font-weight: 700;
+  margin-right: 12px;
+  color: #334155;
+}
+/* Access page cards */
+.access-card {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.05);
+  color: #1e293b;
+  text-align: left;
+}
+.access-card h3 {
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #111827;
+}
+.access-card p {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+/* Alternating background for product groups on Products page */
+.products-group:nth-child(odd) {
+  background-color: #f3f4f6;
+  padding: 24px 0;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  color: #1e293b;
+}
+.products-group:nth-child(even) {
+  background-color: #ffffff;
+  padding: 24px 0;
+  margin-bottom: 32px;
+  color: #1e293b;
+}
+.products-group h3 {
+  font-weight: 900;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  color: #111827;
+  text-align: center;
+}
+.products-group h4 {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: #1e40af;
+  text-align: center;
+}
+/* About page image captions */
+.image-caption {
+  font-size: 16px;
+  color: #1e293b;
+  text-align: center;
+  margin-top: 8px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Utility classes */
+.text-center {
+  text-align: center !important;
+}
+.text-left {
+  text-align: left !important;
+}
+.mb-16 {
+  margin-bottom: 16px !important;
+}
+.mb-24 {
+  margin-bottom: 24px !important;
+}
+.mb-32 {
+  margin-bottom: 32px !important;
+}
+/* Accessibility and reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  header {
+    padding: 0 16px;
+  }
+  .nav-list {
+    gap: 16px;
+  }
+  .container {
+    padding: 0 16px;
+  }
+  .product-grid, .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .btn {
+    min-width: auto;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+  }
+  form {
+    padding: 16px;
+  }
+}
+@media (max-width: 480px) {
+  header {
+    height: 48px;
+  }
+  .site-logo {
+    font-size: 1rem;
+  }
+  .nav-list {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .section-title {
+    font-size: 1.5rem;
+  }
+  .product-card {
+    padding: 12px;
+  }
+  .product-card .product-price {
+    font-size: 1rem;
+  }
+  .btn {
+    font-size: 0.9rem;
+    padding: 10px 14px;
+  }
+}
+
+
+/* === サイト全体のレイアウト・ヘッダー統一（自動補完） === */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* 1. 全ページ共通の横幅・中央揃えコンテナ */
+.container,
+main.main-content {
+  width: 100% !important;
+  max-width: 1080px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+
+main.main-content {
+  padding-top: 32px !important;
+  padding-bottom: 64px !important;
+}
+
+/* 2. ヘッダー・テキストロゴ・ナビゲーションの完全統一（PC・スマホ共通の最上部見切れ防止） */
+html, body {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  transform: none !important;
+}
+header {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 64px !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+header * {
+  position: static !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+main.main-content {
+  padding-top: 36px !important;
+  margin-top: 0 !important;
+}
+header .container,
+header > div {
+  width: 100% !important;
+  max-width: 1080px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding: 16px 24px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px 20px !important;
+}
+header nav {
+  max-width: 100% !important;
+}
+
+
+
+
+header .site-logo {
+  font-size: clamp(18px, 2vw, 24px) !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  letter-spacing: 0.04em;
+  line-height: 1.2 !important;
+  display: inline-block !important;
+}
+header .nav-list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px 14px !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+header .nav-list a {
+  display: inline-block !important;
+  padding: 8px 14px !important;
+  border-radius: 6px;
+  text-decoration: none !important;
+  font-weight: 600;
+  font-size: 15px !important;
+  white-space: nowrap !important;
+}
+
+/* 3. セクション・見出し・文章の中央基準整列 */
+main.main-content section,
+main.main-content article,
+main.main-content > div {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-bottom: 40px !important;
+}
+
+main.main-content h1,
+main.main-content h2,
+.page-hero,
+.hero {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* 文字サイズ切替ボタン（標準・大・特大）に連動して全文字が拡大するように rem 指定にする */
+h1 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem) !important;
+  line-height: 1.35 !important;
+  margin-bottom: 16px !important;
+}
+h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem) !important;
+  line-height: 1.4 !important;
+  margin-bottom: 20px !important;
+}
+p, li, dd, td, label, input, textarea {
+  font-size: clamp(0.95rem, 1.1vw, 1.08rem) !important;
+  line-height: 1.8;
+}
+
+/* 4. グリッド（商品一覧・メニュー・特徴一覧）をどんなクラス名でも均等列に揃える */
+.product-grid,
+.card-grid,
+.products-grid,
+.product-list,
+main.main-content [class*="grid"],
+main.main-content [class*="cards"],
+main.main-content [class*="items"] {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)) !important;
+  gap: 24px !important;
+  justify-items: stretch !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 24px auto !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+/* 5. カード類（商品カード・情報カード・アクセスカード）の完全統一 */
+.product-card,
+.card,
+.product-item,
+main.main-content [class*="card"] {
+  padding: 22px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  text-align: center !important;
+  overflow: hidden !important;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.info-card,
+.access-card {
+  padding: 28px 32px !important;
+  width: 100% !important;
+  max-width: 760px !important;
+  margin: 24px auto !important;
+  text-align: left !important;
+  overflow: hidden !important;
+}
+
+
+
+.product-card *, .card *, .info-card *, .access-card *, main.main-content [class*="card"] * {
+  color: inherit;
+  max-width: 100%;
+}
+.product-card a, .card a, .info-card a, .access-card a {
+  color: #1d4ed8;
+}
+
+/* 6. 画像の見切れ・はみ出しゼロ保証 */
+main img,
+.page-hero img,
+.hero-media img,
+.content-media img,
+.section-image img,
+.product-card img,
+.card img,
+article img {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 440px !important;
+  object-fit: contain !important;
+  margin: 0 auto 16px !important;
+  border-radius: 8px;
+}
+.product-card img,
+.card img,
+article img,
+main.main-content [class*="card"] img {
+  max-height: 220px !important;
+}
+
+/* 7. ボタン・フォーム・テーブルの整列 */
+.btn,
+.btn-primary,
+button[type="submit"],
+input[type="submit"] {
+  display: inline-block !important;
+  text-decoration: none !important;
+  padding: 12px 26px !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+
+/* === Contactフォームの視認性・整列の完全統一 === */
+form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+  width: 100% !important;
+  max-width: 640px !important;
+  margin: 12px auto !important;
+  text-align: left !important;
+}
+form > div,
+form > p,
+form .form-group,
+form .field {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+form label {
+  display: block !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  color: #0f172a !important;
+  margin-bottom: 4px !important;
+  line-height: 1.5 !important;
+}
+form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+form select,
+form textarea {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 46px !important;
+  padding: 11px 14px !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  border: 1.5px solid #94a3b8 !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+}
+form textarea {
+  min-height: 130px !important;
+  resize: vertical;
+}
+form input:focus,
+form select:focus,
+form textarea:focus {
+  outline: none !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2) !important;
+}
+form input[type="checkbox"],
+form input[type="radio"] {
+  width: 18px !important;
+  height: 18px !important;
+  margin-right: 8px !important;
+  vertical-align: middle;
+}
+form button[type="submit"],
+form input[type="submit"],
+form .btn {
+  align-self: center !important;
+  min-width: 220px !important;
+  margin-top: 8px !important;
+  text-align: center !important;
+}
+
+
+
+table {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 16px auto !important;
+}
+th, td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+/* 8. フッターの統一 */
+footer {
+  width: 100% !important;
+  text-align: center !important;
+  padding: 32px 24px !important;
+  margin-top: 48px !important;
+}
+footer .container,
+footer > div {
+  max-width: 1080px !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+
+
+
+
+/* === AI自律追加機能の統一スタイル === */
+.ai-a11y-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 8px; padding: 10px 16px; background: #f1f5f9; border-bottom: 1px solid #cbd5e1;
+  font-size: 14px;
+}
+.ai-a11y-bar button, .ai-filter-tags button {
+  padding: 5px 12px; border: 1px solid #94a3b8; border-radius: 999px;
+  background: #ffffff; color: #1e293b; cursor: pointer; font-weight: 600; font-size: 13px;
+}
+.ai-a11y-bar button.is-active, .ai-filter-tags button.is-active {
+  background: #1e3a8a; color: #ffffff; border-color: #1e3a8a;
+}
+body.ai-high-contrast, body.ai-high-contrast * {
+  background-color: #000000 !important; color: #ffff00 !important; border-color: #ffff00 !important;
+}
+.ai-filter-bar {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  max-width: 760px; margin: 0 auto 24px; padding: 16px; background: #ffffff;
+  border: 1px solid #cbd5e1; border-radius: 12px;
+}
+.ai-filter-bar input[type="search"] {
+  width: 100%; padding: 10px 14px; border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 15px;
+}
+.ai-filter-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ai-filter-count { font-size: 13px; color: #475569; font-weight: 600; }
+.ai-wish-btn {
+  margin-top: 10px; padding: 7px 14px; border: 1px solid #cbd5e1; border-radius: 999px;
+  background: #f8fafc; color: #1e293b; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.ai-wish-btn.is-saved { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+.ai-wishlist-tray {
+  position: fixed; bottom: 16px; right: 16px; z-index: 999;
+  background: #0f172a; color: #ffffff; padding: 12px 18px; border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25); font-size: 14px;
+}
+.ai-tray-inner { display: flex; align-items: center; gap: 12px; }
+.ai-tray-btn {
+  background: #3b82f6; color: #ffffff; border: none; padding: 6px 14px;
+  border-radius: 999px; font-weight: 700; cursor: pointer;
+}
+.ai-page-toc {
+  max-width: 760px; margin: 0 auto 24px; padding: 16px 20px; background: #f8fafc;
+  border: 1px solid #cbd5e1; border-radius: 10px; text-align: center;
+}
+.ai-toc-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.ai-toc-links a {
+  padding: 5px 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px;
+  text-decoration: none; font-size: 14px; font-weight: 600; color: #1e3a8a;
+}
+.ai-quick-actions {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 32px auto 0;
+}
+.ai-action-btn {
+  padding: 12px 20px; background: #0f766e; color: #ffffff !important; border: none;
+  border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 15px; cursor: pointer;
+}
+
+
+.ai-wishlist-modal {
+  position: fixed; inset: 0; z-index: 2000; background: rgba(15, 23, 42, 0.6);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.ai-wishlist-modal[hidden] { display: none !important; }
+.ai-modal-box {
+  background: #ffffff; color: #1e293b; width: 100%; max-width: 480px;
+  border-radius: 14px; padding: 24px; box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+}
+.ai-modal-box h3 { margin: 0 0 14px; font-size: 18px; text-align: center; }
+.ai-modal-list { max-height: 260px; overflow-y: auto; margin-bottom: 14px; }
+.ai-modal-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px;
+}
+.ai-modal-row button {
+  padding: 4px 10px; border: 1px solid #fca5a5; background: #fee2e2; color: #b91c1c;
+  border-radius: 6px; cursor: pointer; font-size: 12px;
+}
+.ai-modal-total { font-size: 16px; text-align: right; margin: 10px 0 16px; }
+.ai-modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.ai-modal-actions button {
+  padding: 8px 16px; border-radius: 8px; border: 1px solid #cbd5e1;
+  background: #f8fafc; color: #1e293b; font-weight: 700; cursor: pointer;
+}
+.ai-modal-actions button.is-close { background: #1e3a8a; color: #ffffff; border-color: #1e3a8a; }
+
+/* ==========================================================================
+   9. スマートフォン表示（768px以下）のレイアウト・操作性最適化
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* 画面端の余白をスマホ向けに最適化してコンテンツ幅を広く確保 */
+  .container,
+  main.main-content {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  main.main-content {
+    padding-top: 20px !important;
+    padding-bottom: 44px !important;
+  }
+
+  /* ヘッダー：上段にテキストロゴ、下段にナビゲーションを綺麗に中央配置 */
+  header .container,
+  header > div {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px 14px !important;
+    gap: 10px !important;
+  }
+
+  header .nav-list {
+    justify-content: center !important;
+    gap: 6px 8px !important;
+    width: 100% !important;
+  }
+
+  header .nav-list a {
+    font-size: 14px !important;
+    padding: 7px 11px !important;
+  }
+
+  /* 商品一覧・カード類：スマホでは1列で画面幅いっぱいに見やすく表示 */
+  .product-grid,
+  .card-grid,
+  .products-grid,
+  .product-list,
+  main.main-content [class*="grid"],
+  main.main-content [class*="cards"],
+  main.main-content [class*="items"] {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .product-card,
+  .card,
+  .product-item,
+  main.main-content [class*="card"],
+  .info-card,
+  .access-card {
+    padding: 18px 16px !important;
+  }
+
+  /* 画像の高さをスマホ画面に合わせて調整（1画面に収まるサイズに） */
+  main img,
+  .page-hero img,
+  .hero-media img,
+  .content-media img,
+  .section-image img {
+    max-height: 280px !important;
+  }
+
+  /* ボタンをスマホの指で押しやすいサイズ（高さ44px以上）に統一 */
+  .btn,
+  .btn-primary,
+  button[type="submit"],
+  input[type="submit"] {
+    width: 100% !important;
+    max-width: 320px !important;
+    min-height: 44px !important;
+    padding: 12px 20px !important;
+    text-align: center !important;
+  }
+}
+
