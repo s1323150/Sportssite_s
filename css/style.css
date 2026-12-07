@@ -987,4 +987,113 @@ body.ai-high-contrast, body.ai-high-contrast * {
     text-align: center !important;
   }
 }
+/* ==========================================================================
+   PC・スマホ共通：ハンバーガー非表示＆ライト基調の横一列メニュー最適化
+   ========================================================================== */
+
+/* ハンバーガーボタンがある場合は非表示にする */
+.hamburger,
+.hamburger-btn,
+.menu-toggle,
+#menu-btn {
+  display: none !important;
+}
+
+/* ヘッダー全体のデザイン統一（style_3.cssの明るい背景・下線デザインを維持） */
+header {
+  background-color: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+/* PC・スマホ問わずナビゲーションを常に横並びで表示 */
+header nav.nav {
+  display: flex !important;
+  align-items: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+header .nav-list {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+header .nav-list li a {
+  display: inline-block !important;
+  padding: 8px 4px !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  color: #111827 !important;
+  border-bottom: 3px solid transparent !important;
+  border-radius: 0 !important;
+  white-space: nowrap !important;
+  transition: border-color 0.2s ease, color 0.2s ease !important;
+}
+
+header .nav-list li a:hover,
+header .nav-list li a:focus,
+header .nav-list li a.active,
+header .nav-list li a[aria-current="page"] {
+  color: #1e40af !important;
+  border-bottom-color: #1e40af !important;
+  font-weight: 700 !important;
+}
+
+/* スマホ画面（768px以下）でも2段落ちさせず横一列にピタッと収める */
+@media (max-width: 768px) {
+  header .container,
+  header > div {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px 12px 0 !important;
+    gap: 6px !important;
+  }
+
+  header .site-logo {
+    font-size: 1.15rem !important;
+    letter-spacing: 0.08em !important;
+    white-space: nowrap !important;
+  }
+
+  header nav.nav {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  header .nav-list {
+    width: 100% !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  header .nav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  header .nav-list li {
+    flex: 1 1 auto;
+    text-align: center;
+    margin: 0 !important;
+  }
+
+  header .nav-list li a {
+    display: block !important;
+    width: 100% !important;
+    padding: 8px 6px !important;
+    font-size: 13px !important;
+    text-align: center !important;
+  }
+}
 
