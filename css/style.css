@@ -1097,3 +1097,202 @@ header .nav-list li a[aria-current="page"] {
   }
 }
 
+/* スマホ画面（768px以下）でも2段落ちさせず横一列にピタッと収める */
+@media (max-width: 768px) {
+  header .container,
+  header > div {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px 12px 0 !important;
+    gap: 6px !important;
+  }
+
+  header .site-logo {
+    font-size: 1.15rem !important;
+    letter-spacing: 0.08em !important;
+    white-space: nowrap !important;
+  }
+
+  header nav.nav {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  header .nav-list {
+    width: 100% !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  header .nav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  header .nav-list li {
+    flex: 1 1 auto;
+    text-align: center;
+    margin: 0 !important;
+  }
+
+  header .nav-list li a {
+    display: block !important;
+    width: 100% !important;
+    padding: 8px 6px !important;
+    font-size: 13px !important;
+    text-align: center !important;
+  }
+}
+
+/* ==========================================================================
+   パンくずリスト（page_2〜page_5 全HTML構造対応・ピル型デザイン完全統一）
+   ========================================================================== */
+
+/* 外側コンテナ（.page-hero内の中央配置） */
+.page-hero nav[aria-label="パンくずリスト"],
+nav[aria-label="パンくずリスト"],
+nav.breadcrumb {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 16px auto 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* カプセル（ピル）型の枠は常に内側の ol / ul に統一する */
+nav[aria-label="パンくずリスト"] ol,
+nav[aria-label="パンくずリスト"] ul,
+nav.breadcrumb ol,
+nav.breadcrumb ul,
+ol.breadcrumb,
+ul.breadcrumb {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin: 0 auto !important;
+  padding: 7px 18px !important;
+  list-style: none !important;
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(203, 213, 225, 0.8) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+/* 各リスト項目のリセット */
+nav[aria-label="パンくずリスト"] li,
+nav.breadcrumb li,
+ol.breadcrumb li,
+ul.breadcrumb li {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  line-height: 1.4 !important;
+}
+
+/* 【重要】HTML内に <li aria-hidden="true">/</li> が無い page_4.html だけ自動で "/" を補完 */
+nav.breadcrumb li + li::before {
+  content: "/" !important;
+  color: #94a3b8 !important;
+  font-weight: 400 !important;
+  margin-right: 2px !important;
+}
+
+/* HTML内に <li aria-hidden="true">/</li> がある page_2, 3, 5 は二重表示を防ぐ */
+ol.breadcrumb li + li::before,
+ul.breadcrumb li + li::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* HTML内の区切り文字（/）のスタイル */
+ol.breadcrumb li[aria-hidden="true"],
+ul.breadcrumb li[aria-hidden="true"] {
+  color: #94a3b8 !important;
+  font-weight: 400 !important;
+  user-select: none;
+  padding: 0 2px !important;
+}
+
+/* リンク（Home）のスタイル */
+nav[aria-label="パンくずリスト"] li a,
+nav.breadcrumb li a,
+ol.breadcrumb li a,
+ul.breadcrumb li a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  color: #1e40af !important;
+  text-decoration: none !important;
+  font-weight: 700 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+/* Homeの前に小さなホームアイコンを自動表示 */
+nav[aria-label="パンくずリスト"] li:first-child a::before,
+nav.breadcrumb li:first-child a::before,
+ol.breadcrumb li:first-child a::before,
+ul.breadcrumb li:first-child a::before {
+  content: "⌂";
+  font-size: 14px;
+  line-height: 1;
+}
+
+nav[aria-label="パンくずリスト"] li a:hover,
+nav[aria-label="パンくずリスト"] li a:focus,
+nav.breadcrumb li a:hover,
+nav.breadcrumb li a:focus,
+ol.breadcrumb li a:hover,
+ol.breadcrumb li a:focus {
+  background-color: #eff6ff !important;
+  color: #1d4ed8 !important;
+  text-decoration: none !important;
+}
+
+/* 現在ページ（About / Products / Access / Contact）の強調表示 */
+nav[aria-label="パンくずリスト"] li[aria-current="page"],
+nav.breadcrumb li[aria-current="page"],
+ol.breadcrumb li[aria-current="page"],
+ul.breadcrumb li[aria-current="page"] {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  padding: 2px 6px !important;
+}
+
+/* スマホ画面（480px以下）での微調整 */
+@media (max-width: 480px) {
+  nav[aria-label="パンくずリスト"] ol,
+  nav.breadcrumb ol,
+  ol.breadcrumb {
+    padding: 5px 14px !important;
+    gap: 4px !important;
+    font-size: 12px !important;
+  }
+  nav[aria-label="パンくずリスト"] li,
+  nav.breadcrumb li,
+  ol.breadcrumb li {
+    font-size: 12px !important;
+  }
+}
+
