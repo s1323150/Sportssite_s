@@ -987,6 +987,59 @@ body.ai-high-contrast, body.ai-high-contrast * {
     text-align: center !important;
   }
 }
+
+
+/* パンくずリスト（Home > ページ名）の洗練された横並びデザイン */
+.breadcrumb,
+nav[aria-label*="パンくず"],
+nav[aria-label*="breadcrumb" i] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 1032px !important;
+  margin: 0 auto 24px !important;
+  padding: 8px 16px !important;
+
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  color: #64748b !important;
+  list-style: none !important;
+}
+.breadcrumb ul,
+.breadcrumb ol {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.breadcrumb li {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+}
+.breadcrumb li + li::before {
+  content: "›";
+  color: #94a3b8;
+  font-weight: 700;
+}
+.breadcrumb a {
+  color: #2563eb !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+}
+.breadcrumb a:hover {
+  text-decoration: underline !important;
+}
+
 /* ==========================================================================
    PC・スマホ共通：ハンバーガー非表示＆ライト基調の横一列メニュー最適化
    ========================================================================== */
@@ -1047,55 +1100,7 @@ header .nav-list li a[aria-current="page"] {
   font-weight: 700 !important;
 }
 
-/* スマホ画面（768px以下）でも2段落ちさせず横一列にピタッと収める */
-@media (max-width: 768px) {
-  header .container,
-  header > div {
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 10px 12px 0 !important;
-    gap: 6px !important;
-  }
 
-  header .site-logo {
-    font-size: 1.15rem !important;
-    letter-spacing: 0.08em !important;
-    white-space: nowrap !important;
-  }
-
-  header nav.nav {
-    width: 100% !important;
-    justify-content: center !important;
-  }
-
-  header .nav-list {
-    width: 100% !important;
-    justify-content: space-between !important;
-    gap: 4px !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  header .nav-list::-webkit-scrollbar {
-    display: none;
-  }
-
-  header .nav-list li {
-    flex: 1 1 auto;
-    text-align: center;
-    margin: 0 !important;
-  }
-
-  header .nav-list li a {
-    display: block !important;
-    width: 100% !important;
-    padding: 8px 6px !important;
-    font-size: 13px !important;
-    text-align: center !important;
-  }
-}
 
 /* スマホ画面（768px以下）でも2段落ちさせず横一列にピタッと収める */
 @media (max-width: 768px) {
@@ -1296,3 +1301,132 @@ ul.breadcrumb li[aria-current="page"] {
   }
 }
 
+
+/* ==========================================================================
+   STRIDE SPORTS 3ページ一括レイアウト修正（確実に効くセレクタ版）
+   ========================================================================== */
+
+/* 1. Productsページ：シューズ・ウェア・グッズの見出し（divとh3）を左端に揃える */
+#shoes > header,
+#wear > header,
+#goods > header {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: auto !important;
+  padding: 12px 0 !important;
+  margin: 0 0 12px 0 !important;
+  background: transparent !important;
+  border-bottom: 2px solid #cbd5e1 !important;
+}
+
+#shoes > header > div,
+#wear > header > div,
+#goods > header > div,
+#shoes > header h3,
+#wear > header h3,
+#goods > header h3 {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-block !important;
+  text-align: left !important;
+  flex: 0 0 auto !important;
+}
+
+/* 2. Accessページ：カードの縦長引き伸ばしと上下の空白を解消する */
+section.access-info-grid,
+.access-info-grid {
+  align-items: start !important;
+}
+
+section.access-info-grid > article.info-card,
+.access-info-grid .info-card {
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
+  gap: 12px !important;
+  margin-bottom: 0 !important;
+}
+
+section.access-info-grid .info-card table {
+  display: table !important;
+  width: 100% !important;
+  margin: 8px 0 !important;
+}
+
+/* 3. Contactページ：「よくあるご質問（FAQ）」から下の文章をすべて中央揃えにする */
+section[aria-label="お問い合わせ案内とフォームとFAQ"] aside.info-card,
+section[aria-label="お問い合わせ案内とフォームとFAQ"] aside.info-card *,
+section[aria-labelledby="faq-title"],
+section[aria-labelledby="faq-title"] *,
+section[aria-labelledby="shopinfo-title"],
+section[aria-labelledby="shopinfo-title"] * {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+section[aria-labelledby="faq-title"] dl > div {
+  margin-bottom: 16px !important;
+}
+
+section[aria-labelledby="faq-title"] dt,
+section[aria-labelledby="faq-title"] dd {
+  display: block !important;
+  width: 100% !important;
+}
+
+/* ==========================================================================
+   Aboutページ：「毎日のトレーニングを、もう一歩先へ。」をスマホと同じ中央縦並びに整える
+   ========================================================================== */
+.about-stride > .container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  padding: 28px 32px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.05) !important;
+  gap: 20px !important;
+}
+
+.about-stride > .container > div,
+.about-stride h2,
+.about-stride h3,
+.about-stride p,
+.about-stride figure {
+  width: 100% !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.about-stride h3 {
+  font-size: 1.35rem !important;
+  color: #111827 !important;
+  margin: 12px 0 16px !important;
+  line-height: 1.5 !important;
+}
+
+.about-stride figure {
+  margin: 8px auto 0 !important;
+}
+
+.about-stride figure img {
+  max-height: 340px !important;
+  margin: 0 auto !important;
+  border-radius: 8px !important;
+}
